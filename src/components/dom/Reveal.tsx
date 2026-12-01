@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,6 +17,7 @@ export default function Reveal({ children }: { children: ReactNode }) {
         y: 40,
         duration: 0.9,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: { trigger: ref.current, start: "top 85%" },
       });
     },

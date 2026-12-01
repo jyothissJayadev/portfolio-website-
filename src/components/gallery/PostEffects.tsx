@@ -1,5 +1,3 @@
-"use client";
-
 // Adapted from Spatty (https://github.com/eloi-web/Spatty), MIT License,
 // Copyright (c) 2026 Ntwali Rwilima Eloi Miguel.
 import { useRef } from "react";
@@ -20,7 +18,7 @@ export default function PostEffects() {
     // Distance to the front of the sphere; in the tunnel the images are always close.
     const distToImages = Math.max(1, camZ > 0 ? camZ - 28 : 18);
     effect.cocMaterial.focusDistance = Math.min(0.4, Math.max(0.001, distToImages / far));
-    effect.bokehScale = THREE.MathUtils.lerp(0, 4.5, THREE.MathUtils.smoothstep(distToImages, 30, 85));
+    effect.bokehScale = THREE.MathUtils.lerp(0, 3.2, THREE.MathUtils.smoothstep(distToImages, 32, 95));
   });
 
   return (

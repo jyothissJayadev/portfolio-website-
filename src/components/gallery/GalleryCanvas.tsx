@@ -1,5 +1,3 @@
-"use client";
-
 import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import MorphingGallery from "./MorphingGallery";
@@ -12,12 +10,16 @@ export default function GalleryCanvas({
   active,
   onSelect,
   onHover,
+  onActiveCardChange,
+  onSpotlightMove,
 }: {
   images: string[];
   controls: React.RefObject<GalleryControls>;
   active: boolean;
   onSelect: (index: number) => void;
   onHover: (index: number | null) => void;
+  onActiveCardChange?: (index: number | null) => void;
+  onSpotlightMove?: (x: number, y: number, opacity: number) => void;
 }) {
   // Client-only component (loaded with ssr: false), so window is available here.
   const [isMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
@@ -36,8 +38,11 @@ export default function GalleryCanvas({
           images={images}
           controls={controls}
           autoRotate={!reducedMotion}
+          reducedMotion={reducedMotion}
           onSelect={onSelect}
           onHover={onHover}
+          onActiveCardChange={onActiveCardChange}
+          onSpotlightMove={onSpotlightMove}
         />
       </Suspense>
       {!isMobile && <PostEffects />}

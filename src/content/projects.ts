@@ -1,97 +1,74 @@
-// Edit this file to fill in your projects. Each project gets a page at
-// /projects/<id>, and its images become cards in the 3D gallery.
-export type Project = {
-  /** URL slug: lowercase letters, numbers and dashes. */
-  id: string;
-  title: string;
-  /** One line shown under the title. */
-  summary: string;
-  /** Longer write-up; each string is a paragraph. */
-  description: string[];
-  year: string;
-  role: string;
-  tags: string[];
-  /** First image is the cover; all images appear as gallery cards. */
-  images: string[];
-  links?: { live?: string; repo?: string };
-};
-
-const img = (n: number) => `/images/gallery/${String(n).padStart(2, "0")}.webp`;
-
-const placeholderDescription = [
-  "Describe the problem this project solves and who it is for.",
-  "Explain what you built, the interesting technical decisions, and what you would do differently next time.",
-];
-
-export const projects: Project[] = [
+export const projects = [
   {
     id: "project-one",
-    title: "Project One",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2026",
-    role: "Full-stack developer",
-    tags: ["Next.js", "Three.js"],
-    images: [img(1), img(2), img(3)],
-    links: { live: "https://example.com", repo: "https://github.com/" },
+    title: "Customer support triage",
+    summary: "Route incoming requests and draft replies from approved support documentation.",
+    description: [
+      "A growing support team needs to sort incoming requests and find the right answers before replying. An agent can classify each ticket, look up relevant material in the help center, and prepare a draft with its sources.",
+      "The support team can review replies before sending them. Tickets with missing information or sensitive requests go to a person. The team can test the workflow on historical tickets and check routing accuracy and draft quality before rollout.",
+    ],
+    tags: ["AI agents", "Knowledge retrieval", "Human review"],
   },
   {
     id: "project-two",
-    title: "Project Two",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2026",
-    role: "Frontend developer",
-    tags: ["React", "WebGL"],
-    images: [img(4), img(5), img(6)],
+    title: "Client onboarding portal",
+    summary: "Give customers one place to submit documents and follow their onboarding progress.",
+    description: [
+      "A client portal can replace scattered email threads with a guided checklist, secure uploads, and a shared view of what is ready or still pending.",
+      "Staff can review submissions, request changes, and hand off approved work to their existing tools. The build can include role-based access, notifications, and a deployment handover.",
+    ],
+    tags: ["Web application", "Client portal", "File uploads"],
   },
   {
     id: "project-three",
-    title: "Project Three",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2025",
-    role: "Solo project",
-    tags: ["TypeScript", "GSAP"],
-    images: [img(7), img(8), img(9)],
+    title: "Production hosting setup",
+    summary: "Move a business application into production with a repeatable deployment process.",
+    description: [
+      "An application ready to launch needs a production environment, a domain, and a predictable release process. The setup can cover DNS, HTTPS, environment variables, and deployments from the source repository.",
+      "The handover can document how to release and roll back changes, where to check logs, and how to restore data. Ongoing maintenance can be scoped around the application and the team responsible for it.",
+    ],
+    tags: ["Hosting", "Deployment", "Monitoring"],
   },
   {
     id: "project-four",
-    title: "Project Four",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2025",
-    role: "Backend developer",
-    tags: ["Node.js", "MongoDB"],
-    images: [img(10), img(11), img(12)],
+    title: "Service website and lead intake",
+    summary: "Help prospective customers understand an offer and send a useful inquiry.",
+    description: [
+      "A service website can explain the business clearly, answer common buying questions, and guide visitors to a short inquiry form.",
+      "The form can capture service needs and route each submission to the right inbox or CRM. The project can include responsive page development, basic search metadata, and domain setup.",
+    ],
+    tags: ["Website", "Lead capture", "CRM integration"],
   },
   {
     id: "project-five",
-    title: "Project Five",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2024",
-    role: "ML engineer",
-    tags: ["Python", "PyTorch"],
-    images: [img(13), img(14), img(15)],
+    title: "Operations dashboard",
+    summary: "Bring work queues, assignments, and approvals into one internal application.",
+    description: [
+      "An operations dashboard can show what is waiting, who owns each task, and which approvals are outstanding. Teams can filter the queue by owner or status and update records from the same interface.",
+      "Where existing systems need to stay in place, the dashboard can sync the relevant records through APIs and track changes for later review.",
+    ],
+    tags: ["Internal tools", "Approvals", "API integration"],
   },
   {
     id: "project-six",
-    title: "Project Six",
-    summary: "What it does and what you built.",
-    description: placeholderDescription,
-    year: "2024",
-    role: "AI engineer",
-    tags: ["LangChain", "OpenAI"],
-    images: [img(16), img(17), img(18)],
+    title: "Internal knowledge assistant",
+    summary: "Help staff find answers across approved policies, guides, and procedures.",
+    description: [
+      "A knowledge assistant can search a business’s approved documents and return short answers with links to the relevant sources.",
+      "Access can follow existing team permissions. When the available material is insufficient, the assistant can surface the gap or direct staff to the document owner.",
+    ],
+    tags: ["AI assistant", "Document search", "Access controls"],
   },
 ];
 
 export function getProject(id: string) {
-  return projects.find((p) => p.id === id);
+  return projects.find((project) => project.id === id);
 }
 
-/** One gallery card per project image, each linking to its project page. */
-export const galleryCards = projects.flatMap((p) =>
-  p.images.map((image) => ({ image, href: `/projects/${p.id}`, title: p.title })),
+export const galleryCards = projects.flatMap((project, index) =>
+  Array.from({ length: 3 }, (_, offset) => ({
+    image: `/images/gallery/${String(index * 3 + offset + 1).padStart(2, "0")}.webp`,
+    href: `/projects/${project.id}`,
+    title: project.title,
+  })),
 );

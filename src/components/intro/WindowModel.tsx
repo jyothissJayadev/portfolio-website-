@@ -1,5 +1,3 @@
-"use client";
-
 /*
 Model: "Residential Window" by AleixoAlonso (https://sketchfab.com/AleixoAlonso)
 Source: https://sketchfab.com/3d-models/residential-window-ae11104237314463a61251fd46ded4b4
