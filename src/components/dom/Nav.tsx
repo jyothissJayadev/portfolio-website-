@@ -77,9 +77,11 @@ export default function Nav() {
           to="/#home"
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary-soft"
         >
-          <span
+          <img
+            src="/images/logo.png"
+            alt=""
             aria-hidden
-            className="h-2 w-2 rounded-full bg-primary-soft shadow-[0_0_10px_var(--primary)] transition-transform duration-300 group-hover:scale-125"
+            className="h-6 w-6 shrink-0 object-contain invert transition-transform duration-300 group-hover:scale-105"
           />
           <span>{site.name}</span>
         </Link>

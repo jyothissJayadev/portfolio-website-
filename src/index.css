@@ -51,6 +51,81 @@ body {
   color: var(--foreground);
 }
 
+/* Custom webpage scrollbar (dark theme) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2.5px solid transparent;
+  border-radius: 9999px;
+  background-color: rgb(161 166 176 / 0.28);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(217 220 226 / 0.52);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgb(217 220 226 / 0.74);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--background);
+}
+
+/* Custom chat thread scrollbar (light surface) */
+.chat-scrollbar {
+  scrollbar-gutter: stable;
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: rgb(16 18 22 / 0.14);
+  background-clip: padding-box;
+}
+
+.chat-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(16 18 22 / 0.28);
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(16 18 22 / 0.48);
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:active {
+  background-color: rgb(16 18 22 / 0.66);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(161 166 176 / 0.36) var(--background);
+  }
+
+  .chat-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(16 18 22 / 0.24) transparent;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

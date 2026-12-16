@@ -133,19 +133,29 @@ export default function ChatInterface({
   } = useChat();
   const [draft, setDraft] = useState("");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isNearBottomRef = useRef(true);
   const reducedMotion = Boolean(useReducedMotion());
 
   const isCompact = variant !== "fullpage";
 
-  // Keep only the chat scroll container pinned to the newest message without affecting window scroll.
+  const handleThreadScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    isNearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 96;
+  };
+
+  // Keep the chat scroll container pinned to the newest message unless the user scrolled up to read.
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
-    el.scrollTo({
-      top: el.scrollHeight,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-  }, [messages.length, typingSender, reducedMotion]);
+    const latestSender = messages[messages.length - 1]?.sender;
+    if (isNearBottomRef.current || latestSender === "user") {
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  }, [messages, typingSender, reducedMotion]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -173,14 +183,12 @@ export default function ChatInterface({
       >
         <div className="flex min-w-0 items-center gap-3">
           <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#101216] text-white shadow-[0_4px_12px_-4px_rgba(16,18,22,0.5)]">
-            <svg viewBox="0 0 18 18" fill="none" className="h-4 w-4" aria-hidden>
-              <path
-                d="M9 2.5v2.2M9 13.3v2.2M2.5 9h2.2M13.3 9h2.2M4.4 4.4l1.55 1.55M12.05 12.05l1.55 1.55M13.6 4.4l-1.55 1.55M5.95 12.05 4.4 13.6"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
+            <img
+              src="/images/logo.png"
+              alt=""
+              aria-hidden
+              className="h-4.5 w-4.5 object-contain invert"
+            />
             <span
               aria-hidden
               className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white"
@@ -245,8 +253,9 @@ export default function ChatInterface({
       {/* Scrollable Message Thread */}
       <div
         ref={scrollContainerRef}
+        onScroll={handleThreadScroll}
         className={cn(
-          "flex-1 overflow-y-auto overscroll-contain bg-linear-to-b from-[#fafbfd] to-white",
+          "chat-scrollbar flex-1 overflow-y-auto overscroll-contain bg-linear-to-b from-[#fafbfd] to-white",
           isCompact ? "px-4 py-4" : "px-4 py-6 sm:px-8",
         )}
       >

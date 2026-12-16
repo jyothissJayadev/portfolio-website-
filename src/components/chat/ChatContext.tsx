@@ -14,6 +14,7 @@ import {
 } from "./chatData";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
+const CHAT_POPUP_DELAY_MS = 6000;
 
 function formatTime(date = new Date()): string {
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -23,10 +24,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia(DESKTOP_MEDIA_QUERY).matches : true,
   );
-  // Desktop opens on page load; mobile always starts closed until user clicks the bottom-right button.
-  const [desktopOpen, setDesktopOpen] = useState(true);
+  // Desktop side chat opens automatically after a 6s delay; mobile starts closed until clicked.
+  const [desktopOpen, setDesktopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isBottomChatInView, setIsBottomChatInView] = useState(false);
+  const [scriptReady, setScriptReady] = useState(false);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [typingSender, setTypingSender] = useState<"assistant" | "user" | null>(null);
@@ -36,11 +38,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const replyTimerRef = useRef<number | null>(null);
   const isAnyChatVisibleRef = useRef(false);
+  const isDesktopRef = useRef(isDesktop);
+  const userToggledDesktopRef = useRef(false);
 
   // Track responsive breakpoint cleanly.
   useEffect(() => {
+    isDesktopRef.current = isDesktop;
+  }, [isDesktop]);
+
+  useEffect(() => {
     const mql = window.matchMedia(DESKTOP_MEDIA_QUERY);
     const onChange = (event: MediaQueryListEvent) => {
+      isDesktopRef.current = event.matches;
       setIsDesktop(event.matches);
       if (event.matches) {
         setMobileOpen(false);
@@ -48,6 +57,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     };
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  // Open the desktop chat interface 6s after the page is opened (unless already toggled).
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setScriptReady(true);
+      if (isDesktopRef.current && !userToggledDesktopRef.current) {
+        setDesktopOpen(true);
+      }
+    }, CHAT_POPUP_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Lock body scroll when mobile overlay modal is open.
@@ -86,6 +106,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         active = next;
         setIsBottomChatInView(next);
         if (next) {
+          setScriptReady(true);
           setUnreadCount(0);
         }
       }
@@ -116,9 +137,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     isAnyChatVisibleRef.current = isAnyChatVisible;
   }, [isAnyChatVisible]);
 
-  // Fixed-interval scripted chat playback.
+  // Fixed-interval scripted chat playback (starts once the chat pops up or is opened).
   useEffect(() => {
-    if (hasInteracted) return;
+    if (hasInteracted || !scriptReady) return;
 
     let cancelled = false;
     const timers: number[] = [];
@@ -170,7 +191,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       timers.forEach((t) => window.clearTimeout(t));
     };
-  }, [hasInteracted]);
+  }, [hasInteracted, scriptReady]);
 
   useEffect(() => {
     return () => {
@@ -181,15 +202,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openSideChat = useCallback(() => {
+    userToggledDesktopRef.current = true;
+    setScriptReady(true);
     setDesktopOpen(true);
     setUnreadCount(0);
   }, []);
 
   const closeSideChat = useCallback(() => {
+    userToggledDesktopRef.current = true;
     setDesktopOpen(false);
   }, []);
 
   const openMobileChat = useCallback(() => {
+    setScriptReady(true);
     setMobileOpen(true);
     setUnreadCount(0);
   }, []);
@@ -199,7 +224,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openLauncher = useCallback(() => {
+    setScriptReady(true);
     if (isDesktop) {
+      userToggledDesktopRef.current = true;
       setDesktopOpen(true);
     } else {
       setMobileOpen(true);

@@ -31,9 +31,9 @@ export const services: {
 ];
 
 export const site = {
-  name: "Jyothiss Jayadevan",
+  name: "Atomics",
   role: "Freelance AI & Software Engineer",
-  tagline: "Jyothiss Jayadevan builds AI agents, websites, and business applications, with deployment and hosting support.",
+  tagline: "Atomics builds AI agents, websites, and business applications, with deployment and hosting support.",
   email: "jyothiss1kvj@gmail.com",
   links: [{ label: "GitHub", href: "https://github.com/jyothissJayadev" }],
   aboutTopics: [
