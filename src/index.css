@@ -14,6 +14,7 @@
   --secondary: #797e89;
   --font-geist-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --chat-sidebar-w: clamp(330px, 26vw, 400px);
 }
 
 @theme inline {
@@ -133,14 +134,23 @@ body {
   color: var(--foreground);
 }
 
-#home, #services, #projects, #about, #contact {
+#home, #services, #projects, #about {
   scroll-margin-top: 5.5rem;
 }
 
+#contact {
+  scroll-margin-top: 0;
+}
+
 .hero-section {
+  container-type: inline-size;
   padding-top: 3.75rem;
   border-bottom: 1px solid var(--border);
   background: radial-gradient(ellipse at 83% 9%, #272a31, transparent 66%);
+}
+
+#services {
+  container-type: inline-size;
 }
 
 .hero-grid {
@@ -151,7 +161,16 @@ body {
   padding-block: clamp(3.5rem, 7vw, 6.25rem);
 }
 
-.hero-grid h1, .example-detail h1 {
+.hero-grid h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.45rem, 5.2cqi, 5.25rem);
+  font-weight: 620;
+  line-height: 1.01;
+  text-wrap: balance;
+  letter-spacing: -.07em;
+}
+
+.example-detail h1 {
   margin-top: 1rem;
   font-size: clamp(2.65rem, 5.9vw, 5.5rem);
   font-weight: 620;
@@ -336,6 +355,21 @@ body {
 
 .example-description p + p {
   margin-top: 1rem;
+}
+
+@container (max-width: 53rem) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .workflow-panel {
+    max-width: 34rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 58rem) {

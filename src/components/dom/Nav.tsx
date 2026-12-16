@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
+import { useOptionalChat } from "@/components/chat/chat-context";
 import { site } from "@/content/site";
 
 const allItems = [
@@ -14,6 +15,8 @@ export default function Nav() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const reducedMotion = Boolean(useReducedMotion());
+  const chat = useOptionalChat();
+  const isSideChatDocked = Boolean(chat?.isSideChatDocked);
   const progressRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -64,7 +67,11 @@ export default function Nav() {
   }, [isHome, items]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl">
+    <header
+      className={`fixed left-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl transition-[right] duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isSideChatDocked ? "right-0 lg:right-[var(--chat-sidebar-w)]" : "right-0"
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 md:px-16">
         <Link
           to="/#home"
